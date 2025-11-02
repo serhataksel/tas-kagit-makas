@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İndirimCebinde Footer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .site-footer-modern-light {
+            background-color: #f9f9f9;
+            padding: 60px 0;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .footer-col {
+            padding: 0 15px;
+        }
+
+        .footer-col.about {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        .footer-logo {
+            max-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about-text {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .footer-col.links {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.3s, padding-left 0.3s;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .footer-col ul li a.no-link {
+            cursor: default;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff6600;
+            padding-left: 5px;
+        }
+
+        .footer-col ul li a.no-link:hover {
+            color: #555;
+            padding-left: 0;
+        }
+
+        .footer-col ul li a i {
+            margin-right: 10px;
+            width: 22px;
+            text-align: center;
+            color: #ff6600;
+            font-size: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #e1e1e1;
+            padding-top: 25px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        .toggle-icon {
+            display: none;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 820px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        .modal-content h3 {
+            font-size: 22px;
+            margin-top: 0;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .modal-content p,
+        .modal-content li {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .modal-content ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .modal-content ol {
+            padding-left: 20px;
+        }
+
+        .modal-content strong {
+            color: #333;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-row {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-footer-modern-light {
+                padding: 40px 0;
+            }
+
+            .footer-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-col {
+                width: 100%;
+                padding: 0;
+                margin-bottom: 10px;
+            }
+
+            .footer-col.about {
+                text-align: center;
+            }
+
+            .footer-logo {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-col h4 {
+                background-color: #f1f1f1;
+                padding: 12px 16px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            .toggle-icon {
+                display: inline;
+            }
+
+            .footer-col ul {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out, padding 0.3s ease-in-out;
+                background-color: #fdfdfd;
+                padding: 0 16px;
+                border-radius: 0 0 5px 5px;
+            }
+
+            .footer-col h4.active + ul {
+                padding-top: 16px;
+                padding-bottom: 12px;
+            }
+
+            .modal-container {
+                padding: 24px 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-container {
+                max-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <footer class="site-footer-modern-light">
+        <div class="footer-container">
+            <div class="footer-row">
+                <div class="footer-col about">
+                    <a href="#" onclick="return false;" class="footer-logo-link" style="cursor: default;">
+                        <img src="https://indirimcebinde.com.tr/wp-content/uploads/2025/10/7DXG-E8RY2xlLHABI9ciA-removebg-preview.png" alt="İndirimCebinde Logo" class="footer-logo">
+                    </a>
+                    <p class="footer-about-text">Aracınız ve yaşam alanınız için en kaliteli ürünleri güvenilir ve hızlı teslimat ile sunuyoruz. Kampanyalarımızı keşfedin, ihtiyaç duyduğunuz ürünleri pratik şekilde indirim cebinizde bulun.</p>
+                    <p class="footer-contact">
+                        <strong>Adres:</strong> Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul<br>
+                        <strong>Telefon:</strong> <a href="tel:+905375612954" style="color:#555; text-decoration:none;">0537 561 29 54</a><br>
+                        <strong>E-posta:</strong> <a href="mailto:ceptesepetim@gmail.com" style="color:#555; text-decoration:none;">ceptesepetim@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="footer-col links">
+                    <h4>Kurumsal <span class="toggle-icon">+</span></h4>
+                    <ul>
+                        <li><a class="no-link" href="#" onclick="return false;"><i class="fas fa-info-circle"></i> Hakkımızda</a></li>
+                        <li><a class="no-link" href="#" onclick="return false;"><i class="fas fa-headset"></i> İletişim</a></li>
+                        <li><a href="https://wa.me/905375612954" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp Destek</a></li>
+                        <li><a href="#" data-modal-target="modal-satis" onclick="return false;"><i class="fas fa-file-signature"></i> Mesafeli Satış Sözleşmesi</a></li>
+                        <li><a href="#" data-modal-target="modal-onbilgilendirme" onclick="return false;"><i class="fas fa-file-lines"></i> Ön Bilgilendirme Formu</a></li>
+                        <li><a href="#" data-modal-target="modal-uyelik" onclick="return false;"><i class="fas fa-user-check"></i> Üyelik Sözleşmesi</a></li>
+                        <li><a href="#" data-modal-target="modal-kullanim" onclick="return false;"><i class="fas fa-scale-balanced"></i> Kullanım Koşulları</a></li>
+                        <li><a href="#" data-modal-target="modal-iade" onclick="return false;"><i class="fas fa-box-open"></i> Teslimat ve İade Politikası</a></li>
+                        <li><a href="#" data-modal-target="modal-gizlilik" onclick="return false;"><i class="fas fa-shield-alt"></i> Gizlilik Politikası</a></li>
+                        <li><a href="#" data-modal-target="modal-cerez" onclick="return false;"><i class="fas fa-cookie-bite"></i> Çerez Politikası</a></li>
+                        <li><a href="#" data-modal-target="modal-kvkk" onclick="return false;"><i class="fas fa-user-lock"></i> Aydınlatma Metni</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 indirimcebinde.com.tr - Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-satis" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-satis-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-satis-title">Mesafeli Satış Sözleşmesi</h3>
+                <p><strong>MADDE 1- TARAFLAR</strong></p>
+                <p><strong>1.1. SATICI:</strong><br>
+                <strong>Unvan / Adı Soyadı:</strong> Emre Akdeniz (Şahıs Şirketi)<br>
+                <strong>Adres:</strong> Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul<br>
+                <strong>Telefon:</strong> 0537 561 29 54<br>
+                <strong>E-posta:</strong> ceptesepetim@gmail.com<br>
+                <strong>Web Sitesi:</strong> www.indirimcebinde.com.tr<br>
+                <strong>Vergi Dairesi:</strong> Zincirlikuyu<br>
+                <strong>Vergi Kimlik Numarası:</strong> 0210680357</p>
+                <p><strong>1.2. ALICI:</strong><br>
+                www.indirimcebinde.com.tr üzerinden sipariş veren kişi (“ALICI”). ALICI'nın sipariş sırasında bildirdiği adres ve iletişim bilgileri esas alınır.</p>
+                <p><strong>MADDE 2- KONU</strong><br>
+                İşbu sözleşme, ALICI'nın SATICI'ya ait www.indirimcebinde.com.tr internet sitesinden elektronik ortamda sipariş ettiği ürün/ürünlerin satışı ve teslimine ilişkin olarak 6502 sayılı Tüketicinin Korunması Hakkındaki Kanun ile Mesafeli Sözleşmeler Yönetmeliği hükümleri doğrultusunda tarafların hak ve yükümlülüklerini düzenler.</p>
+                <p><strong>MADDE 3- CAYMA HAKKI</strong><br>
+                ALICI, ürünün kendisine veya gösterdiği adresteki kişiye tesliminden itibaren 14 gün içinde hiçbir gerekçe göstermeksizin ve cezai şart ödemeksizin cayma hakkını kullanabilir. Cayma bildirimi, bu süre içinde yazılı veya kalıcı veri saklayıcısı aracılığıyla SATICI'ya iletilmelidir. Cayma süreci ve istisnalar Teslimat ve İade Politikası'nda ayrıntılı şekilde yer almaktadır.</p>
+                <p><strong>MADDE 4- YETKİLİ MAHKEME</strong><br>
+                İşbu sözleşmeden doğan uyuşmazlıklarda, Ticaret Bakanlığı'nca her yıl ilan edilen parasal sınırlar dahilinde Tüketici Hakem Heyetleri; sınırları aşan uyuşmazlıklarda ise ALICI'nın veya SATICI'nın yerleşim yerinin bulunduğu Tüketici Mahkemeleri yetkilidir.</p>
+                <p><strong>MADDE 5- FİYAT VE ÖDEME ŞARTLARI</strong><br>
+                Sözleşme konusu ürünlerin vergiler dâhil satış bedeli, sipariş öncesinde ALICI'ya sunulan ön bilgilendirme formunda ve sipariş özeti ekranında yer alır. Ödeme, kredi kartı, banka kartı, havale/EFT veya alternatif ödeme sistemleri aracılığıyla yapılabilir. Banka veya finans kuruluşu tarafından sunulan taksit imkânları, ilgili kurumun belirlediği koşullara tabidir.</p>
+                <p><strong>MADDE 6- TESLİMAT BEDELİ VE UYGULANMASI</strong><br>
+                Teslimat bedeli, siparişe konu ürünlerin kargo firmalarına teslimine kadar geçen süreçte oluşabilecek lojistik giderlerini kapsar. Teslimat bedeli sipariş esnasında ALICI'ya gösterilir ve toplam fiyata eklenir; kampanya dönemlerinde kargo ücretsiz olabilir.</p>
+                <p><strong>MADDE 7- İADE PROSEDÜRÜ</strong><br>
+                Cayma hakkının kullanılması halinde ürün, fatura ve tüm aksesuarlarıyla birlikte eksiksiz ve hasarsız olarak SATICI'nın iade adresine gönderilmelidir. Ürün bedeli, iade edilen ürünün SATICI tarafından incelenmesinden sonra 14 gün içinde ALICI'nın ödeme yaptığı kanala iade edilir. Kargo bedeli, cayma hakkının kullanıldığı durumlarda SATICI tarafından karşılanır.</p>
+                <p><strong>MADDE 8- YÜRÜRLÜK</strong><br>
+                İşbu sözleşme, ALICI tarafından elektronik ortamda onaylandığı tarihte yürürlüğe girer. ALICI, sipariş işlemini tamamlamadan önce sözleşmenin tüm koşullarını okuduğunu, anladığını ve kabul ettiğini beyan eder.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-onbilgilendirme" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-onbilgilendirme-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-onbilgilendirme-title">Ön Bilgilendirme Formu</h3>
+                <p>Bu ön bilgilendirme formu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca ALICI'nın sipariş vermeden önce bilgilendirilmesi amacıyla hazırlanmıştır.</p>
+                <p><strong>Satıcı Bilgileri:</strong> Emre Akdeniz (Şahıs Şirketi)<br>
+                <strong>Adres:</strong> Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul<br>
+                <strong>Telefon:</strong> 0537 561 29 54<br>
+                <strong>E-posta:</strong> ceptesepetim@gmail.com</p>
+                <p><strong>Ürün Özellikleri:</strong> ALICI tarafından seçilen ürünlerin temel nitelikleri, ürün detay sayfasında ve sipariş özetinde gösterilmektedir.</p>
+                <p><strong>Toplam Bedel:</strong> Vergiler dahil ürün bedeli, kargo ücreti ve varsa ek masraflar sipariş onay ekranında ayrıntılı şekilde yer alır.</p>
+                <p><strong>Ödeme ve Teslimat:</strong> Ödeme kredi/banka kartı, havale/EFT veya anlaşmalı ödeme kuruluşları aracılığıyla yapılabilir. Teslimat, sipariş onayından sonra 1-3 iş günü içinde kargo şirketine teslim edilerek ALICI'nın adresine gönderilir.</p>
+                <p><strong>Cayma Hakkı:</strong> Ürün tesliminden itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin cayma hakkı kullanılabilir. Cayma hakkı bildirimi yazılı veya kalıcı veri saklayıcısı ile SATICI'ya iletilmelidir.</p>
+                <p><strong>İstisnalar:</strong> İadesi sağlık ve hijyen amaçlı ürünler, kişiye özel üretilen veya hızlı bozulan ürünler cayma hakkı kapsamı dışındadır. Ayrıntılı bilgi Mesafeli Satış Sözleşmesi ile Teslimat ve İade Politikası'nda yer almaktadır.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-uyelik" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-uyelik-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-uyelik-title">Üyelik Sözleşmesi</h3>
+                <p>İşbu üyelik sözleşmesi, indirimcebinde.com.tr platformuna üye olan kişilerin hak ve yükümlülüklerini düzenler. Üyelik işlemini tamamlayan kullanıcı, sözleşmenin tüm hükümlerini kabul etmiş sayılır.</p>
+                <p><strong>1. Taraflar:</strong> SATICI, Emre Akdeniz (Şahıs Şirketi) olup; ÜYE ise web sitesine kayıtlı gerçek veya tüzel kişidir.</p>
+                <p><strong>2. Hizmetin Kapsamı:</strong> ÜYE, platform üzerinde sunulan ürün ve hizmetleri görüntüleyebilir, sipariş oluşturabilir, kampanya ve duyurulardan haberdar olabilir.</p>
+                <p><strong>3. Üyenin Yükümlülükleri:</strong></p>
+                <ul>
+                    <li>Kayıt esnasında paylaşılan tüm bilgilerin doğru ve güncel olduğunu taahhüt etmek,</li>
+                    <li>Hesap bilgilerini üçüncü kişilerle paylaşmamak, güvenliğini sağlamak,</li>
+                    <li>Siteyi yasa dışı amaçlarla veya genel ahlaka aykırı şekilde kullanmamak,</li>
+                    <li>Ödeme işlemlerinde kullanılan araçların kendisine ait ve yetkili olduğunu beyan etmek.</li>
+                </ul>
+                <p><strong>4. Fesih:</strong> ÜYE dilediği zaman hesabını kapatma talebinde bulunabilir. SATICI, kullanım koşullarına aykırı davranılması halinde üyeliği durdurma veya sonlandırma hakkına sahiptir.</p>
+                <p><strong>5. Gizlilik:</strong> ÜYE tarafından sağlanan kişisel veriler, Gizlilik Politikası ve KVKK Aydınlatma Metni çerçevesinde işlenir.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-kullanim" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-kullanim-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-kullanim-title">Kullanım Koşulları</h3>
+                <p>indirimcebinde.com.tr web sitesini ziyaret eden gerçek ve tüzel kişiler aşağıdaki kullanım koşullarını kabul etmiş sayılır.</p>
+                <p><strong>1. Genel Hükümler:</strong> Site içeriği SATICI'ya aittir. İçeriklerin izinsiz kopyalanması veya çoğaltılması yasaktır.</p>
+                <p><strong>2. Kullanıcı Sorumluluğu:</strong> Kullanıcılar, siteyi kullanırken yürürlükteki mevzuata ve genel ahlak kurallarına uygun davranmayı kabul eder. Sitede oluşturulan kullanıcı hesaplarının güvenliği kullanıcı sorumluluğundadır.</p>
+                <p><strong>3. Fikri Mülkiyet:</strong> Site üzerindeki tüm logo, marka, görsel ve yazılı içerikler SATICI'nın mülkiyetindedir. İzinsiz kullanım durumunda yasal haklar saklıdır.</p>
+                <p><strong>4. Hizmetin Kesintiye Uğraması:</strong> Teknik bakım ve güncellemeler nedeniyle site erişimi geçici olarak kesilebilir. SATICI, hizmetin kesintiye uğramasından doğabilecek zararlardan sorumlu tutulamaz.</p>
+                <p><strong>5. Güncelleme:</strong> Kullanım koşulları gerektiğinde güncellenebilir. Güncel versiyon web sitesinde yayımlandığı andan itibaren geçerlidir.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-iade" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-iade-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-iade-title">Teslimat ve İade Politikası</h3>
+                <p><strong>TESLİMAT</strong><br>
+                Siparişleriniz, ödeme onayının alınmasının ardından 1-3 iş günü (Pazartesi-Cuma) içerisinde anlaşmalı kargo şirketine teslim edilir. Kargo firması, teslimat adresinin konumuna bağlı olarak 1-3 iş günü içerisinde siparişinizi ulaştırır. Sipariş durumu "Hesabım" bölümündeki takip ekranından izlenebilir.</p>
+                <p><strong>CAYMA HAKKI VE İADE SÜRESİ</strong><br>
+                Mesafeli Satışlar Yönetmeliği gereği, ürün tesliminden itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin ve kargo ücreti ödemeden iade hakkınızı kullanabilirsiniz. Cayma talebinizi e-posta veya telefon yoluyla tarafımıza iletmeniz yeterlidir.</p>
+                <p><strong>İade Şartları:</strong></p>
+                <ul>
+                    <li>Ürün yeniden satılabilir özelliğini kaybetmemiş, kullanılmamış ve ambalajı hasar görmemiş olmalıdır.</li>
+                    <li>Fatura, iade formu ve ürünün tüm aksesuarları eksiksiz gönderilmelidir.</li>
+                    <li>Hijyenik ürünler, tek kullanımlık ürünler ve ambalajı açıldığında sağlık açısından risk oluşturabilecek ürünlerin iadesi kabul edilmemektedir.</li>
+                </ul>
+                <p><strong>İade Süreci Adımları:</strong></p>
+                <ol>
+                    <li>Cayma talebinizi sipariş numarasını belirterek tarafımıza iletin.</li>
+                    <li>Tarafımızca sağlanan iade kargo kodu ile ürünü ücretsiz olarak gönderin.</li>
+                    <li>Ürün incelemesi tamamlandığında iade tutarı 14 gün içerisinde ödeme yaptığınız yönteme iade edilir.</li>
+                </ol>
+                <p><strong>İade Adresi ve İletişim:</strong><br>
+                <strong>Adres:</strong> Emre Akdeniz, Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul<br>
+                <strong>E-posta:</strong> ceptesepetim@gmail.com<br>
+                <strong>Telefon:</strong> 0537 561 29 54</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-gizlilik" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-gizlilik-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-gizlilik-title">Gizlilik Politikası</h3>
+                <p>İşbu Gizlilik Politikası, <strong>Emre Akdeniz (Şahıs Şirketi)</strong> tarafından işletilen www.indirimcebinde.com.tr web sitesini ziyaret eden kullanıcıların kişisel verilerinin KVKK ve ilgili mevzuat uyarınca nasıl işlendiğini açıklar.</p>
+                <p><strong>1. Veri Sorumlusu:</strong><br>
+                Veri sorumlusu: Emre Akdeniz (Şahıs Şirketi)<br>
+                Adres: Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul</p>
+                <p><strong>2. İşlenen Veriler ve Amaçları:</strong><br>
+                Sipariş süreçlerinde ad, soyad, T.C. kimlik numarası (fatura için), e-posta, telefon ve teslimat adresi gibi veriler; siparişin alınması, teslimi, faturalandırma, müşteri desteği ve yasal yükümlülüklerin yerine getirilmesi amacıyla işlenir.</p>
+                <p><strong>3. Veri Güvenliği:</strong><br>
+                Kişisel verilerin hukuka aykırı erişimini önlemek için gerekli teknik ve idari tedbirler alınmaktadır. Ödeme bilgileriniz güvenli ödeme altyapıları üzerinden işlenir, sunucularımızda saklanmaz.</p>
+                <p><strong>4. Veri Saklama Süresi:</strong><br>
+                Mevzuatın öngördüğü süreler boyunca saklanan kişisel veriler, ilgili sürelerin sona ermesinin ardından güvenli bir şekilde imha edilir.</p>
+                <p><strong>5. Üçüncü Taraflarla Paylaşım:</strong><br>
+                Kargo şirketleri, ödeme kuruluşları, muhasebe firmaları ve yasal merciler gibi hizmetin ifası için gerekli taraflarla sınırlı olarak paylaşım yapılabilir.</p>
+                <p><strong>6. Politika Güncellemeleri:</strong><br>
+                Gizlilik Politikası gerektikçe güncellenebilir. Güncel versiyon web sitemizde yayımlandığı anda yürürlüğe girer.</p>
+                <p><strong>7. Haklarınız:</strong><br>
+                KVKK’nın 11. maddesi kapsamındaki haklarınızı, Aydınlatma Metni'nde yer alan iletişim kanalları aracılığıyla kullanabilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cerez" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-cerez-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-cerez-title">Çerez Politikası</h3>
+                <p>Bu politika, www.indirimcebinde.com.tr ziyaretiniz sırasında kullanılan çerez türlerini ve kullanım amaçlarını açıklar.</p>
+                <p><strong>1. Çerez Nedir?</strong><br>
+                Çerezler, ziyaret ettiğiniz web sitesi tarafından tarayıcınıza kaydedilen küçük metin dosyalarıdır. Site deneyimini iyileştirmek ve kişiselleştirmek için kullanılır.</p>
+                <p><strong>2. Kullanılan Çerez Türleri:</strong></p>
+                <ul>
+                    <li><strong>Zorunlu Çerezler:</strong> Web sitesinin temel işlevlerini yerine getirmesini sağlar.</li>
+                    <li><strong>Performans Çerezleri:</strong> Site kullanımına ilişkin anonim veriler toplayarak performansı analiz eder.</li>
+                    <li><strong>Fonksiyonel Çerezler:</strong> Tercihlerinizi hatırlayarak özelleştirilmiş deneyim sunar.</li>
+                    <li><strong>Pazarlama Çerezleri:</strong> Kampanya ve reklamların ilgi alanlarınıza göre gösterilmesini sağlar.</li>
+                </ul>
+                <p><strong>3. Çerezlerin Yönetimi:</strong><br>
+                Tarayıcı ayarlarınızı değiştirerek çerezleri kabul edebilir, reddedebilir veya silme işlemleri yapabilirsiniz. Çerezleri devre dışı bırakmanız, site işlevlerinin kısıtlanmasına neden olabilir.</p>
+                <p><strong>4. Güncellemeler:</strong><br>
+                Çerez politikamız, teknolojik ve yasal gelişmelere göre güncellenebilir. Güncel versiyon web sitemizde yayınlanır.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-kvkk" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-kvkk-title">
+        <div class="modal-container">
+            <span class="modal-close" role="button" aria-label="Kapat">&times;</span>
+            <div class="modal-content">
+                <h3 id="modal-kvkk-title">Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni</h3>
+                <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun ("KVKK") 10. maddesi gereğince veri sorumlusu sıfatıyla <strong>Emre Akdeniz (Şahıs Şirketi)</strong> tarafından hazırlanmıştır.</p>
+                <p><strong>1. Veri Sorumlusunun Kimliği:</strong><br>
+                <strong>Unvan:</strong> Emre Akdeniz (Şahıs Şirketi)<br>
+                <strong>Adres:</strong> Emniyet Evleri Mah. Eriş Sk. Coşkun Apt No: 2 A Kağıthane/İstanbul<br>
+                <strong>E-posta:</strong> ceptesepetim@gmail.com</p>
+                <p><strong>2. İşlenen Kişisel Veriler:</strong><br>
+                Ad, soyad, adres, telefon, e-posta, TCKN, sipariş ve fatura bilgileri; ürün/hizmet satış süreçlerinin yürütülmesi amacıyla işlenir.</p>
+                <p><strong>3. Kişisel Verilerin İşlenme Amaçları:</strong></p>
+                <ul>
+                    <li>Mal/hizmet satış süreçlerinin ve siparişlerin yürütülmesi,</li>
+                    <li>Finans ve muhasebe işlerinin gerçekleştirilmesi,</li>
+                    <li>Sözleşme süreçleri ile satış sonrası destek hizmetlerinin sağlanması,</li>
+                    <li>Yetkili kişi, kurum ve kuruluşlara bilgi verilmesi.</li>
+                </ul>
+                <p><strong>4. Veri Toplama Yöntemleri ve Hukuki Sebep:</strong><br>
+                Veriler, web sitesi üzerinden yapılan işlemler, elektronik formlar, e-posta ve çağrı merkezi kanalları aracılığıyla; sözleşmenin kurulması ve kanuni yükümlülüklerin yerine getirilmesi hukuki sebeplerine dayanarak toplanır.</p>
+                <p><strong>5. Saklama Süresi:</strong><br>
+                Mevzuatta öngörülen süreler boyunca veya işleme amacının gerektirdiği süre boyunca veriler saklanır, sonrasında güvenli şekilde imha edilir.</p>
+                <p><strong>6. Veri Aktarımı:</strong><br>
+                Hizmetin ifası için gerekli hallerde kargo firmaları, ödeme kuruluşları, muhasebe hizmeti alınan firmalar ve yetkili kamu kurumlarıyla paylaşım yapılabilir.</p>
+                <p><strong>7. İlgili Kişinin Hakları:</strong><br>
+                KVKK’nın 11. maddesi kapsamındaki haklarınızı, yazılı olarak veya güvenli elektronik imzalı e-posta ile şirketimize iletebilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggles = document.querySelectorAll('.site-footer-modern-light .footer-col h4');
+            const modalTriggers = document.querySelectorAll('[data-modal-target]');
+            const modalOverlays = document.querySelectorAll('.modal-overlay');
+
+            const closeAllModals = () => {
+                modalOverlays.forEach((modal) => {
+                    modal.style.display = 'none';
+                });
+                document.body.classList.remove('modal-open');
+            };
+
+            const openModal = (modal) => {
+                modal.style.display = 'flex';
+                document.body.classList.add('modal-open');
+            };
+
+            const closeModal = (modal) => {
+                modal.style.display = 'none';
+                const anyOpen = Array.from(modalOverlays).some((overlay) => overlay.style.display === 'flex');
+                if (!anyOpen) {
+                    document.body.classList.remove('modal-open');
+                }
+            };
+
+            toggles.forEach((toggle) => {
+                toggle.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        const content = toggle.nextElementSibling;
+                        const icon = toggle.querySelector('.toggle-icon');
+                        const isActive = toggle.classList.contains('active');
+
+                        toggles.forEach((otherToggle) => {
+                            if (otherToggle !== toggle) {
+                                otherToggle.classList.remove('active');
+                                const otherContent = otherToggle.nextElementSibling;
+                                const otherIcon = otherToggle.querySelector('.toggle-icon');
+                                if (otherContent) {
+                                    otherContent.style.maxHeight = null;
+                                }
+                                if (otherIcon) {
+                                    otherIcon.textContent = '+';
+                                }
+                            }
+                        });
+
+                        if (isActive) {
+                            toggle.classList.remove('active');
+                            if (content) {
+                                content.style.maxHeight = null;
+                            }
+                            if (icon) {
+                                icon.textContent = '+';
+                            }
+                        } else {
+                            toggle.classList.add('active');
+                            if (content) {
+                                const targetHeight = content.scrollHeight + 40;
+                                content.style.maxHeight = targetHeight + 'px';
+                            }
+                            if (icon) {
+                                icon.textContent = '−';
+                            }
+                        }
+                    }
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    toggles.forEach((toggle) => {
+                        toggle.classList.remove('active');
+                        const content = toggle.nextElementSibling;
+                        const icon = toggle.querySelector('.toggle-icon');
+                        if (content) {
+                            content.style.maxHeight = null;
+                        }
+                        if (icon) {
+                            icon.textContent = '+';
+                        }
+                    });
+                }
+            });
+
+            modalTriggers.forEach((trigger) => {
+                trigger.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const modalId = trigger.getAttribute('data-modal-target');
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        openModal(modal);
+                    }
+                });
+            });
+
+            modalOverlays.forEach((overlay) => {
+                const closeButton = overlay.querySelector('.modal-close');
+                if (closeButton) {
+                    closeButton.addEventListener('click', () => {
+                        closeModal(overlay);
+                    });
+                }
+
+                overlay.addEventListener('click', (event) => {
+                    if (event.target === overlay) {
+                        closeModal(overlay);
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
